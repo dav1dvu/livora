@@ -1,5 +1,8 @@
 "use client";
 
+import { AddToCartButton } from "@/components/shop/AddToCartButton";
+import { toProductSummary } from "@/lib/utils";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -13,14 +16,12 @@ import {
   animate,
 } from "framer-motion";
 import { ArrowUpRight, ArrowDown, ShieldCheck, Sparkles, RotateCcw } from "lucide-react";
-import { FacebookIcon, TikTokIcon } from "@/components/ui/Icons";
 import { Badge } from "@/components/ui/Badge";
-import { Product, FACEBOOK_PAGE_URL, TIKTOK_SHOP_URL } from "@/lib/types";
+import { Product } from "@/lib/types";
 import {
   formatPrice,
   getCategoryDisplayName,
   getDiscountLabel,
-  isBeKhoeMeVuiProduct,
 } from "@/lib/utils";
 import { motionTokens, springs } from "@/lib/motion-tokens";
 
@@ -90,9 +91,6 @@ export function HeroEditorial({
   );
 
   const activeProduct = spotlightProducts[activeIdx] ?? spotlightProducts[0];
-  const isFacebookOnly = activeProduct
-    ? isBeKhoeMeVuiProduct(activeProduct)
-    : false;
 
   const headlineLineInitial = reduceMotion
     ? false
@@ -339,27 +337,10 @@ export function HeroEditorial({
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0">
-                          {isFacebookOnly ? (
-                            <a
-                              href={FACEBOOK_PAGE_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#374880] hover:bg-[#2B3966] text-white text-xs sm:text-sm font-bold transition-colors active:scale-[0.97] min-h-11"
-                            >
-                              <FacebookIcon className="w-4 h-4 fill-current shrink-0" />
-                              <span>Mua qua Facebook</span>
-                            </a>
-                          ) : (
-                            <a
-                              href={TIKTOK_SHOP_URL}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#933D33] hover:bg-[#7D2E25] text-white text-xs sm:text-sm font-bold transition-colors active:scale-[0.97] min-h-11"
-                            >
-                              <TikTokIcon className="w-4 h-4 fill-current shrink-0" />
-                              <span>Mua trên TikTok Shop</span>
-                            </a>
-                          )}
+                          <AddToCartButton
+                            product={toProductSummary(activeProduct)}
+                            className="text-xs sm:text-sm px-4"
+                          />
                           <Link
                             href={`/san-pham/${activeProduct.slug}`}
                             aria-label={`Xem chi tiết ${activeProduct.name}`}

@@ -7,6 +7,7 @@ import { SITE_INFO, FACEBOOK_PAGE_URL, TIKTOK_SHOP_URL } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Contact - Liên Hệ LIVORA Official",
+  alternates: { canonical: "/contact" },
   description:
     "Liên hệ LIVORA Official Store qua Hotline 086.240.5715, Fanpage Facebook, TikTok Shop hoặc địa chỉ 19 Nguyễn Trãi, Thanh Xuân, Hà Nội.",
 };
@@ -136,6 +137,29 @@ export default function ContactPage() {
               </p>
               <ContactForm />
             </div>
+          </div>
+
+          {/* Google Map */}
+          <div className="rounded-3xl bg-white p-3 sm:p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
+              <h2 className="text-lg font-black text-[#1E1616]">Bản đồ đường đến LIVORA</h2>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_INFO.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#933D33] hover:underline"
+              >
+                Mở trong Google Maps <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+            <iframe
+              title={`Bản đồ: ${SITE_INFO.address}`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(SITE_INFO.address)}&hl=vi&z=16&output=embed`}
+              className="w-full h-80 sm:h-[28rem] rounded-2xl border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
       </section>

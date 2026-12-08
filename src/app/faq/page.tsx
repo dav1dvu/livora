@@ -10,7 +10,7 @@ import { FACEBOOK_PAGE_URL } from "@/lib/types";
 export const metadata: Metadata = {
   title: "FAQ - Câu Hỏi Thường Gặp | LIVORA Official",
   description:
-    "Giải đáp các câu hỏi thường gặp về sản phẩm mẹ & bé, nồi nấu chậm Bear, kênh đặt mua TikTok Shop & Facebook, bảo hành 18 tháng và chính sách 1 đổi 1 tại LIVORA.",
+    "Giải đáp các câu hỏi thường gặp về sản phẩm mẹ & bé, nồi nấu chậm Bear, đặt hàng trên web, thanh toán chuyển khoản, bảo hành 18 tháng và chính sách 1 đổi 1 tại LIVORA.",
 };
 
 const EXTENDED_FAQS: FaqItem[] = [
@@ -47,7 +47,7 @@ export default function FaqPage() {
               Câu hỏi thường gặp
             </h1>
             <p className="text-sm sm:text-base text-[#5A4D4B] mt-2 text-pretty">
-              Tổng hợp thông tin về chất lượng sản phẩm, cách đặt hàng qua Facebook / TikTok Shop, vận chuyển và bảo hành điện tử 18 tháng tại LIVORA.
+              Tổng hợp thông tin về chất lượng sản phẩm, cách đặt hàng trên web, thanh toán, vận chuyển và bảo hành điện tử 18 tháng tại LIVORA.
             </p>
           </div>
         </div>

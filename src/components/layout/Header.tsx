@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Menu, PhoneCall, ChevronDown } from "lucide-react";
 import { SearchBar } from "./SearchBar";
 import { MobileMenu } from "./MobileMenu";
+import { HeaderShopActions } from "@/components/shop/HeaderShopActions";
 import { FacebookIcon, TikTokIcon } from "@/components/ui/Icons";
 import {
   Category,
@@ -99,7 +100,8 @@ export function Header({ categories }: HeaderProps) {
             </div>
 
             {/* Compact Channel & Hotline Actions */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <HeaderShopActions />
               <a
                 href={`tel:${SITE_INFO.phone.replace(/[^0-9]/g, "")}`}
                 className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#4A3B3A] hover:text-brand-primary hover:bg-[#F3EBE7] transition-colors"
@@ -116,18 +118,18 @@ export function Header({ categories }: HeaderProps) {
                 aria-label="Ghé thăm Facebook của Livora (Mở trong tab mới)"
               >
                 <FacebookIcon className="w-4 h-4 fill-current shrink-0" />
-                <span>Facebook</span>
+                <span className="hidden sm:inline">Facebook</span>
               </a>
 
               <a
                 href={TIKTOK_SHOP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm bg-[#933D33] hover:bg-[#7D2E25] text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#933D33] min-h-10"
+                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm bg-[#933D33] hover:bg-[#7D2E25] text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#933D33] min-h-10"
                 aria-label="Truy cập TikTok Shop của Livora (Mở trong tab mới)"
               >
                 <TikTokIcon className="w-4 h-4 fill-current shrink-0" />
-                <span>TikTok</span>
+                <span className="hidden sm:inline">TikTok</span>
               </a>
             </div>
           </div>

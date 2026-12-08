@@ -5,17 +5,24 @@ import { getProductBySlug, getRelatedProducts, getAllSlugs } from "@/lib/product
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductSpecs } from "@/components/product/ProductSpecs";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import BuyButton from "@/components/product/BuyButton";
+import { AddToCartButton } from "@/components/shop/AddToCartButton";
+import { WishlistButton } from "@/components/shop/WishlistButton";
+import { ProductReviews } from "@/components/shop/ProductReviews";
+import { RecentlyViewed } from "@/components/shop/SavedProductsView";
+import { TrackProductView } from "@/components/shop/TrackProductView";
+import { getProducts } from "@/lib/products";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { FacebookIcon } from "@/components/ui/Icons";
+import { FacebookIcon, TikTokIcon } from "@/components/ui/Icons";
 import {
   formatPrice,
   getDiscountLabel,
   getCategoryDisplayName,
   isBeKhoeMeVuiProduct,
+  toProductSummary,
 } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
-import { FACEBOOK_PAGE_URL, SITE_INFO } from "@/lib/types";
+import { FACEBOOK_PAGE_URL, TIKTOK_SHOP_URL, SITE_INFO } from "@/lib/types";
+import { SITE_URL } from "@/lib/store-config";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -44,8 +51,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title: `${product.name} | LIVORA Official Store`,
     description: isFacebookOnly
-      ? `Mua ${product.name} chính hãng LIVORA với giá ${formatPrice(product.price)}. Bảo hành 18 tháng, 1 đổi 1 trong 30 ngày. Đặt mua chính hãng qua Fanpage Facebook LIVORA.`
-      : `Mua ${product.name} chính hãng LIVORA với giá ${formatPrice(product.price)}. Bảo hành 18 tháng, 1 đổi 1 trong 30 ngày. Đặt mua qua TikTok Shop & tư vấn Fanpage Facebook.`,
+      ? `Mua ${product.name} chính hãng LIVORA với giá ${formatPrice(product.price)}. Bảo hành 18 tháng, 1 đổi 1 trong 30 ngày. Đặt hàng ngay trên website, chuyển khoản hoặc COD.`
+      : `Mua ${product.name} chính hãng LIVORA với giá ${formatPrice(product.price)}. Bảo hành 18 tháng, 1 đổi 1 trong 30 ngày. Đặt hàng ngay trên website, chuyển khoản hoặc COD.`,
+    alternates: { canonical: `/san-pham/${product.slug}` },
     openGraph: {
       title: product.name,
       description: `Giá ưu đãi: ${formatPrice(product.price)} - Bảo hành chính hãng 18 tháng`,
@@ -65,6 +73,26 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const categoryName = getCategoryDisplayName(product.category);
   const isFacebookOnly = isBeKhoeMeVuiProduct(product);
   const related = await getRelatedProducts(product, 4);
+  const summary = toProductSummary(product);
+  const allSummaries = (await getProducts()).map(toProductSummary);
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    sku: product.slug,
+    image: (product.gallery?.length ? product.gallery : [summary.image]).slice(0, 5).map((src) => `${SITE_URL}${src}`),
+    brand: { "@type": "Brand", name: product.name.includes("Bear") ? "Bear" : "LIVORA" },
+    category: categoryName,
+    offers: {
+      "@type": "Offer",
+      url: `${SITE_URL}/san-pham/${product.slug}`,
+      priceCurrency: "VND",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "LIVORA Official" },
+    },
+  };
   const galleryImages =
     product.gallery && product.gallery.length > 0
       ? product.gallery
@@ -151,44 +179,36 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           {/* PRIMARY CALL TO ACTION */}
           <div className="p-5 sm:p-6 rounded-2xl bg-white space-y-4">
-            <div>
-              <h2 className="font-black text-base text-brand-charcoal">
-                Đặt mua & tư vấn sản phẩm
-              </h2>
-              <p className="text-xs sm:text-sm text-brand-muted mt-1 text-pretty">
-                {isFacebookOnly
-                  ? "Đặt mua và nhận tư vấn trực tiếp qua Fanpage Facebook chính thức của LIVORA để được hỗ trợ 24/7."
-                  : "Đặt hàng nhanh chóng qua TikTok Shop để nhận ưu đãi vận chuyển & giảm giá, hoặc nhắn tin trực tiếp tới Fanpage Facebook để được hỗ trợ 24/7."}
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="flex-1">
-                <BuyButton
-                  channel={isFacebookOnly ? "facebook" : "tiktok"}
-                  size="lg"
-                  fullWidth
-                />
-              </div>
-              {isFacebookOnly ? (
+            <AddToCartButton product={summary} variant="detail" />
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <WishlistButton slug={product.slug} name={product.name} withLabel />
+              <a
+                href={FACEBOOK_PAGE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 min-h-11 rounded-xl text-sm font-bold bg-brand-lavender-light hover:bg-[#E2E6F7] text-[#374880] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5668AD]"
+              >
+                <FacebookIcon className="w-4 h-4 fill-current shrink-0" />
+                <span>Tư vấn qua Facebook</span>
+              </a>
+              {!isFacebookOnly && (
                 <a
-                  href={`tel:${SITE_INFO.phone.replace(/[^0-9]/g, "")}`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm bg-brand-rose-light hover:bg-[#F8DFD7] text-[#933D33] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#933D33] cursor-pointer min-h-12 tabular-nums"
-                >
-                  <PhoneCall className="w-4 h-4 shrink-0" />
-                  <span>Hotline: {SITE_INFO.phone}</span>
-                </a>
-              ) : (
-                <a
-                  href={FACEBOOK_PAGE_URL}
+                  href={TIKTOK_SHOP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm bg-brand-lavender-light hover:bg-[#E2E6F7] text-[#374880] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5668AD] cursor-pointer min-h-12"
+                  className="inline-flex items-center gap-2 px-4 min-h-11 rounded-xl text-sm font-bold bg-[#FAF6F2] hover:bg-brand-rose-light text-[#4A3B3A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
                 >
-                  <FacebookIcon className="w-5 h-5 fill-current shrink-0" />
-                  <span>Tư vấn qua Facebook</span>
+                  <TikTokIcon className="w-4 h-4 fill-current shrink-0" />
+                  <span>Cũng có trên TikTok Shop</span>
                 </a>
               )}
+              <a
+                href={`tel:${SITE_INFO.phone.replace(/[^0-9]/g, "")}`}
+                className="inline-flex items-center gap-2 px-4 min-h-11 rounded-xl text-sm font-bold text-[#4A3B3A] hover:text-[#933D33] tabular-nums"
+              >
+                <PhoneCall className="w-4 h-4 shrink-0" />
+                <span>{SITE_INFO.phone}</span>
+              </a>
             </div>
           </div>
 
@@ -227,6 +247,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </div>
 
+      <TrackProductView slug={product.slug} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
+
+      <ProductReviews slug={product.slug} productName={product.name} />
+
       {/* 3. Related Products */}
       {related.length > 0 && (
         <section className="pt-6 space-y-5">
@@ -236,6 +261,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           <ProductGrid products={related} />
         </section>
       )}
+
+      <RecentlyViewed products={allSummaries} excludeSlug={product.slug} />
     </div>
   );
 }
