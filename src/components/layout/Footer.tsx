@@ -9,6 +9,8 @@ import {
   FACEBOOK_PAGE_URL,
   TIKTOK_SHOP_URL,
 } from "@/lib/types";
+import { POLICIES } from "@/lib/policies";
+import { BctBadge } from "@/components/shop/BctBadge";
 
 interface FooterProps {
   categories: Category[];
@@ -135,6 +137,34 @@ export function Footer({ categories }: FooterProps) {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Policies, customer links & BCT notice */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <nav aria-label="Chính sách" className="md:col-span-5">
+            <h4 className="text-sm font-bold text-white mb-3">Chính sách</h4>
+            <ul className="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+              {POLICIES.map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/chinh-sach/${p.slug}`} className="text-[#C4B5B2] hover:text-brand-rose transition-colors">
+                    {p.title.replace("Chính sách ", "").replace(/^./, (c) => c.toUpperCase())}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Khách hàng" className="md:col-span-4">
+            <h4 className="text-sm font-bold text-white mb-3">Khách hàng</h4>
+            <ul className="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+              <li><Link href="/gio-hang" className="text-[#C4B5B2] hover:text-brand-rose transition-colors">Giỏ hàng</Link></li>
+              <li><Link href="/don-hang-cua-toi" className="text-[#C4B5B2] hover:text-brand-rose transition-colors">Đơn hàng của tôi</Link></li>
+              <li><Link href="/yeu-thich" className="text-[#C4B5B2] hover:text-brand-rose transition-colors">Sản phẩm yêu thích</Link></li>
+              <li><Link href="/faq" className="text-[#C4B5B2] hover:text-brand-rose transition-colors">Câu hỏi thường gặp</Link></li>
+            </ul>
+          </nav>
+          <div className="md:col-span-3 md:justify-self-end">
+            <BctBadge tone="dark" />
           </div>
         </div>
 

@@ -109,6 +109,28 @@ export function MobileMenu({ isOpen, onClose, categories }: MobileMenuProps) {
 
           <div className="space-y-1">
             <p className="text-xs font-bold text-brand-muted mb-2 px-3">
+              Mua sắm
+            </p>
+            {[
+              { href: "/gio-hang", label: "Giỏ hàng" },
+              { href: "/don-hang-cua-toi", label: "Đơn hàng của tôi" },
+              { href: "/yeu-thich", label: "Sản phẩm yêu thích" },
+              { href: "/chinh-sach", label: "Chính sách" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                aria-current={pathname === item.href ? "page" : undefined}
+                className="flex items-center px-3 py-2.5 rounded-xl text-sm font-bold transition-colors min-h-11 text-brand-charcoal hover:text-[#933D33] hover:bg-white/70"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="space-y-1">
+            <p className="text-xs font-bold text-brand-muted mb-2 px-3">
               Danh mục sản phẩm
             </p>
             {categories.map((cat) => (

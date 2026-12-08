@@ -4,6 +4,8 @@ import { TrustMarquee } from "@/components/home/TrustMarquee";
 import { AnimatedCatalogue } from "@/components/home/AnimatedCatalogue";
 import { SafetyStoryScroll } from "@/components/home/SafetyStoryScroll";
 import { HomeClosingSection } from "@/components/home/HomeClosingSection";
+import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { PartnerBanner } from "@/components/home/PartnerBanner";
 import { getCategories } from "@/lib/categories";
 import { getProducts } from "@/lib/products";
 import { Product } from "@/lib/types";
@@ -43,11 +45,17 @@ export default async function HomePage() {
       {/* 2. Brand Trust Marquee */}
       <TrustMarquee />
 
+      {/* Partner advertising banner */}
+      <PartnerBanner />
+
       {/* 3. Filterable Product Catalogue */}
       <AnimatedCatalogue categories={categories} products={products} />
 
       {/* 4. Sticky Safety Standards Story */}
       <SafetyStoryScroll />
+
+      {/* Why choose us */}
+      <WhyChooseUs />
 
       {/* 5. Concise FAQ & Direct Support Closing */}
       <HomeClosingSection />

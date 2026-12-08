@@ -67,3 +67,31 @@ export function isBeKhoeMeVuiProduct(product: {
       product.categories.includes("Bé khỏe - Mẹ vui"))
   );
 }
+
+export interface ProductSummary {
+  slug: string;
+  name: string;
+  price: number;
+  originalPrice: number | null;
+  image: string;
+  category: string;
+}
+
+export function toProductSummary(product: {
+  slug: string;
+  name: string;
+  price: number;
+  originalPrice: number | null;
+  imageUrl: string | null;
+  thumbnail: string | null;
+  category: string;
+}): ProductSummary {
+  return {
+    slug: product.slug,
+    name: product.name,
+    price: product.price,
+    originalPrice: product.originalPrice,
+    image: product.imageUrl || product.thumbnail || "/images/logo.png",
+    category: product.category,
+  };
+}
